@@ -12,6 +12,22 @@ const WHATSAPP_NUMBER = "5512981237551";
 // URL completa do perfil/página da empresa no LinkedIn
 const LINKEDIN_URL = "https://www.linkedin.com/in/vidalcarlos";
 
+// Credenciais do Laboratório (área de projetos em teste). Ficam visíveis no
+// código-fonte: isso barra acesso casual, não substitui autenticação real.
+// Enquanto estiverem vazias, o login não é aceito.
+const LAB_USUARIO = "admin@insiemeassessoria.com.br";
+const LAB_SENHA = "admin123";
+
+// Projetos exibidos no menu após o login. Ex.:
+// { nome: "Nome do projeto", url: "https://..." }
+const LAB_PROJETOS = [
+  // Deploy ainda pendente — o link só funciona depois de publicar o sistema
+  // no servidor (ver MANUAL-DEPLOY.md do projeto "Controle de Demandas - Kanban").
+  { nome: "Kanban", url: "https://controledemandas.zdzcloud.com.br" },
+  // Aplicativo de desktop (.exe) — baixa o arquivo em vez de abrir em nova aba.
+  { nome: "Orçamento", url: "assets/downloads/SistemaOrcamento.exe", download: true },
+];
+
 document.addEventListener("DOMContentLoaded", () => {
   configurarLinksContato();
   configurarMenuMobile();
@@ -19,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
   configurarAnimacoesReveal();
   configurarScrollSpy();
   configurarCopyrightRodape();
+  configurarLaboratorio();
 });
 
 /**
@@ -194,4 +211,126 @@ function configurarCopyrightRodape() {
 
   const anoAtual = new Date().getFullYear();
   copy.textContent = `© ${anoAtual} Insieme Assessoria. Todos os direitos reservados.`;
+}
+
+/**
+ * Controla o item "Laboratório" do menu: pede usuário/senha na primeira vez
+ * (guardando a sessão em sessionStorage) e, depois de autenticado, abre um
+ * submenu com os projetos em teste (LAB_PROJETOS).
+ */
+function configurarLaboratorio() {
+  const trigger = document.getElementById("lab-trigger");
+  const dropdown = document.getElementById("lab-dropdown");
+  const modal = document.getElementById("lab-modal");
+  const form = document.getElementById("lab-login-form");
+  const inputUsuario = document.getElementById("lab-user");
+  const inputSenha = document.getElementById("lab-pass");
+  const erro = document.getElementById("lab-error");
+
+  if (!trigger || !dropdown || !modal || !form) return;
+
+  // Login vale só até o próximo clique em outro item do menu — não fica
+  // guardado entre sessões (sessionStorage) nem sobrevive à navegação.
+  let autenticado = false;
+  const estaAutenticado = () => autenticado;
+
+  const preencherProjetos = () => {
+    dropdown.innerHTML = "";
+
+    if (!LAB_PROJETOS.length) {
+      const vazio = document.createElement("li");
+      vazio.className = "lab-dropdown__vazio";
+      vazio.textContent = "Nenhum projeto publicado ainda.";
+      dropdown.appendChild(vazio);
+      return;
+    }
+
+    LAB_PROJETOS.forEach((projeto) => {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = projeto.url;
+      link.textContent = projeto.nome;
+      if (projeto.download) {
+        link.setAttribute("download", "");
+      } else {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      item.appendChild(link);
+      dropdown.appendChild(item);
+    });
+  };
+
+  const abrirDropdown = () => {
+    preencherProjetos();
+    dropdown.hidden = false;
+    trigger.setAttribute("aria-expanded", "true");
+  };
+
+  const fecharDropdown = () => {
+    dropdown.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+  };
+
+  const abrirModal = () => {
+    erro.hidden = true;
+    form.reset();
+    modal.hidden = false;
+    inputUsuario.focus();
+  };
+
+  const fecharModal = () => {
+    modal.hidden = true;
+  };
+
+  trigger.addEventListener("click", () => {
+    if (!estaAutenticado()) {
+      abrirModal();
+    } else if (dropdown.hidden) {
+      abrirDropdown();
+    } else {
+      fecharDropdown();
+    }
+  });
+
+  modal.querySelectorAll("[data-lab-close]").forEach((el) => {
+    el.addEventListener("click", fecharModal);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    fecharModal();
+    fecharDropdown();
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!dropdown.hidden && !event.target.closest(".nav-lab")) {
+      fecharDropdown();
+    }
+  });
+
+  // Ao navegar para qualquer outro item do menu principal, exige login de
+  // novo na próxima vez que "Laboratório" for selecionado.
+  document.querySelectorAll(".main-nav > ul > li > a").forEach((link) => {
+    link.addEventListener("click", () => {
+      autenticado = false;
+      fecharDropdown();
+    });
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const credenciaisConfiguradas = Boolean(LAB_USUARIO && LAB_SENHA);
+    const credenciaisCorretas =
+      inputUsuario.value === LAB_USUARIO && inputSenha.value === LAB_SENHA;
+
+    if (credenciaisConfiguradas && credenciaisCorretas) {
+      autenticado = true;
+      fecharModal();
+      abrirDropdown();
+    } else {
+      erro.hidden = false;
+    }
+  });
 }

@@ -87,6 +87,12 @@
           <li><a href="#solucoes">Soluções</a></li>
           <li><a href="#experiencia">Experiência</a></li>
           <li><a href="#como-atuamos">Como atuamos</a></li>
+          <li class="nav-lab">
+            <button type="button" class="nav-lab-trigger" id="lab-trigger" aria-haspopup="true" aria-expanded="false">
+              Laboratório
+            </button>
+            <ul class="lab-dropdown" id="lab-dropdown" hidden></ul>
+          </li>
           <li><a href="#contato" class="nav-cta">Contato</a></li>
         </ul>
       </nav>
@@ -489,6 +495,24 @@
       <path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.6 4.6 1.8 6.6L3 29l7.2-2c1.9 1 4 1.6 6.3 1.6 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm0 22.7c-2 0-3.9-.5-5.6-1.5l-.4-.2-4.3 1.2 1.2-4.1-.3-.4a10.1 10.1 0 0 1-1.7-5.7C4.9 9.6 9.9 4.9 16 4.9s11.1 4.7 11.1 10.6S22.1 25.7 16 25.7zm5.9-8c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2-.2.3-.8 1.1-1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/>
     </svg>
   </a>
+
+  <!-- ===== MODAL DE LOGIN — LABORATÓRIO ===== -->
+  <div class="lab-modal" id="lab-modal" hidden>
+    <div class="lab-modal__backdrop" data-lab-close></div>
+    <div class="lab-modal__panel" role="dialog" aria-modal="true" aria-labelledby="lab-modal-title">
+      <button type="button" class="lab-modal__close" data-lab-close aria-label="Fechar">&times;</button>
+      <h2 id="lab-modal-title">Área restrita</h2>
+      <p class="lab-modal__hint">Informe usuário e senha para acessar o Laboratório.</p>
+      <form id="lab-login-form" novalidate autocomplete="on">
+        <label for="lab-user">Usuário</label>
+        <input type="text" id="lab-user" name="usuario" autocomplete="username" required>
+        <label for="lab-pass">Senha</label>
+        <input type="password" id="lab-pass" name="senha" autocomplete="current-password" required>
+        <p class="lab-modal__error" id="lab-error" role="alert" hidden>Usuário ou senha inválidos.</p>
+        <button type="submit" class="lab-modal__submit">Entrar</button>
+      </form>
+    </div>
+  </div>
 
   <script src="js/script.js"></script>
 </body>

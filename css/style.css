@@ -224,6 +224,166 @@ p {
   border-radius: 4px;
 }
 
+/* ===== LABORATÓRIO (menu + login + dropdown de projetos) ===== */
+.nav-lab {
+  position: relative;
+}
+
+.nav-lab-trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--color-white);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition-base);
+}
+
+.nav-lab-trigger:hover,
+.nav-lab-trigger[aria-expanded="true"] {
+  color: var(--color-accent-light);
+}
+
+/* Especificidade por id: precisa vencer ".main-nav ul" (o menu principal em
+   linha), já que este dropdown também é uma <ul> dentro de .main-nav. */
+#lab-dropdown.lab-dropdown {
+  display: block;
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  min-width: 220px;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gray-200);
+  border-radius: 8px;
+  box-shadow: 0 12px 30px rgba(11, 37, 64, 0.18);
+  padding: 0.5rem;
+  z-index: 20;
+}
+
+#lab-dropdown.lab-dropdown[hidden] {
+  display: none;
+}
+
+.lab-dropdown li + li {
+  margin-top: 0.15rem;
+}
+
+.lab-dropdown a,
+.lab-dropdown__vazio {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.lab-dropdown a {
+  color: var(--color-navy);
+}
+
+.lab-dropdown a:hover {
+  background-color: var(--color-gray-100);
+  color: var(--color-petrol-light);
+}
+
+.lab-dropdown__vazio {
+  color: var(--color-gray-700);
+  font-style: italic;
+}
+
+.lab-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.lab-modal[hidden] {
+  display: none;
+}
+
+.lab-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(11, 37, 64, 0.55);
+}
+
+.lab-modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  background-color: var(--color-white);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 20px 50px rgba(11, 37, 64, 0.3);
+}
+
+.lab-modal__close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.9rem;
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-gray-700);
+  cursor: pointer;
+}
+
+.lab-modal__panel h2 {
+  color: var(--color-navy);
+  margin-bottom: 0.4rem;
+}
+
+.lab-modal__hint {
+  color: var(--color-gray-700);
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.lab-modal__panel label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin-bottom: 0.3rem;
+}
+
+.lab-modal__panel input {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-gray-200);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font: inherit;
+}
+
+.lab-modal__error {
+  color: #c0392b;
+  font-size: 0.85rem;
+  margin: -0.5rem 0 1rem;
+}
+
+.lab-modal__submit {
+  width: 100%;
+  padding: 0.65rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--color-accent);
+  color: var(--color-navy);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+}
+
+.lab-modal__submit:hover {
+  background-color: var(--color-accent-light);
+}
+
 .menu-toggle {
   display: none;
   flex-direction: column;
@@ -847,6 +1007,29 @@ p {
     align-items: flex-start;
     padding: 1.5rem;
     gap: 1.25rem;
+  }
+
+  /* No menu mobile o painel tem overflow:hidden, então o dropdown de projetos
+     não pode ficar "flutuando" por cima (seria cortado) — em vez disso ele
+     se expande dentro do próprio menu, como uma lista comum. */
+  #lab-dropdown.lab-dropdown {
+    display: block;
+    position: static;
+    margin-top: 0.6rem;
+    padding: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .lab-dropdown a,
+  .lab-dropdown__vazio {
+    color: var(--color-gray-200);
+  }
+
+  .lab-dropdown a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: var(--color-accent-light);
   }
 
   .hero-inner {

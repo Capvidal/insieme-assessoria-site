@@ -68,20 +68,21 @@ versões definitivas com os mesmos nomes de arquivo.
 
 ## 4. Onde colocar o WhatsApp
 
-Abra `js/script.js` e preencha a constante no topo do arquivo:
+A constante já está preenchida no topo de `js/script.js` com o número real:
 
 ```js
-const WHATSAPP_NUMBER = "5511999999999"; // DDI + DDD + número, apenas dígitos
+const WHATSAPP_NUMBER = "5512981237551"; // DDI + DDD + número, apenas dígitos
 ```
 
 O botão flutuante e o link na seção de contato são ativados automaticamente ao preencher esse valor.
+Para trocar o número, basta editar essa constante.
 
 ## 5. Onde colocar o LinkedIn
 
-Ainda em `js/script.js`:
+Ainda em `js/script.js`, já preenchido com o perfil do fundador:
 
 ```js
-const LINKEDIN_URL = "https://www.linkedin.com/company/insieme-assessoria";
+const LINKEDIN_URL = "https://www.linkedin.com/in/vidalcarlos";
 ```
 
 ## 6. Onde colocar o e-mail
